@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090c0b" />
+  <title>DOT/FOCUS — Study Buddy</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Dot Focus home">
+        <span class="brand-mark" aria-hidden="true">D<span>•</span></span>
+        <span>DOT<span class="brand-slash">/</span>FOCUS</span>
+      </a>
+      <div class="topbar-status"><span class="status-light"></span> YOUR STUDY SPACE</div>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">A LITTLE COMPANION FOR DEEP WORK</p>
+      <h1>Lock in. <span>One session at a time.</span></h1>
+      <p class="intro-copy">Your dot-matrix buddy keeps watch while you focus. Set a task, start the clock, and make this session count.</p>
+    </section>
+
+    <section class="dashboard" aria-label="Study dashboard">
+      <article class="face-card">
+        <div class="card-topline">
+          <span class="eyebrow">01 / YOUR COMPANION</span>
+          <span class="live-label"><span class="status-light"></span> ONLINE</span>
+        </div>
+
+        <div class="face-stage">
+          <canvas id="faceCanvas" aria-label="Animated dot-matrix face. Its eyes blink and follow your pointer." role="img"></canvas>
+          <div class="face-scanline" aria-hidden="true"></div>
+        </div>
+
+        <div class="face-caption">
+          <div>
+            <p class="companion-name">DOTTY <span>v1.0</span></p>
+            <p class="companion-message" id="companionMessage">I'm here. Let's get one good session done.</p>
+          </div>
+          <span class="face-spark" aria-hidden="true">✳</span>
+        </div>
+      </article>
+
+      <section class="timer-card" aria-label="Pomodoro timer">
+        <div class="card-topline">
+          <span class="eyebrow">02 / FOCUS TIMER</span>
+          <span class="round-tag" id="modeTag">DEEP WORK</span>
+        </div>
+
+        <div class="mode-switch" role="group" aria-label="Timer mode">
+          <button class="mode-button active" data-mode="focus" type="button">Focus <span>25m</span></button>
+          <button class="mode-button" data-mode="short" type="button">Short break <span>5m</span></button>
+          <button class="mode-button" data-mode="long" type="button">Long break <span>15m</span></button>
+        </div>
+
+        <div class="timer-display" aria-live="off">
+          <div class="timer-time" id="timerDisplay">25:00</div>
+          <div class="timer-subtitle" id="timerSubtitle">TIME TO FOCUS</div>
+        </div>
+
+        <div class="progress-track" aria-label="Session progress">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div class="timer-controls">
+          <button class="primary-button" id="startPauseButton" type="button">▶ <span>Start focus</span></button>
+          <button class="secondary-button" id="resetButton" type="button" aria-label="Reset timer">↺</button>
+        </div>
+
+        <div class="task-block">
+          <label class="field-label" for="taskInput">WHAT ARE YOU WORKING ON?</label>
+          <div class="task-input-wrap">
+            <input id="taskInput" type="text" maxlength="70" placeholder="e.g. Revise Python functions" autocomplete="off" />
+            <button id="saveTaskButton" type="button" aria-label="Save task">↵</button>
+          </div>
+          <p class="task-hint" id="taskHint">Add one clear task before you begin.</p>
+        </div>
+
+        <div class="session-stats">
+          <div class="stat-item">
+            <span class="stat-number" id="sessionCount">0</span>
+            <span class="stat-label">SESSIONS DONE</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-number" id="focusMinutes">0<span class="stat-unit">m</span></span>
+            <span class="stat-label">FOCUS MINUTES</span>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <footer class="footer">
+      <span>SMALL STEPS. REAL PROGRESS.</span>
+      <span id="footerStatus">YOUR NEXT 25 MINUTES START HERE.</span>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
