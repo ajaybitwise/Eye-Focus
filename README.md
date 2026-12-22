@@ -24,7 +24,7 @@ An interactive eye-themed productivity application featuring animated dot-matrix
 1. Clone this repository:
 
    ```bash
-   git clone https://github.com/YOUR-USERNAME/eye-focus.git
+   git clone https://github.com/ajaybitwise/eye-focus.git
    ```
 
 2. Open the project folder in VS Code.
